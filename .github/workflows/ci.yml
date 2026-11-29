@@ -17,4 +17,7 @@ jobs:
       - name: 安装依赖
         run: pip install -r requirements.txt
       - name: 运行接口测试（TestClient 进程内）
+        env:
+          WECOM_WEBHOOK: ${{ secrets.WECOM_WEBHOOK }}
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
         run: pytest
